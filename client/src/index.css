@@ -1,0 +1,232 @@
+/* BrightPath Academy — styles (React frontend, client/src/index.css).
+   Pastel palette: EXACTLY 3 accent colours + neutrals.
+   - Blue  #AEC6E8  (primary / hero)
+   - Peach #FFD6B3  (secondary / highlights)
+   - Mint  #BFE3C6  (success / tertiary)
+   Neutrals: white #FFFFFF, light #F7F8FA, dark slate text #1F2937,
+   muted text #5B6470. Do NOT add other accent colours.
+   System fonts only, no external fonts — keeps the site fast.
+   Mobile-first: base styles are for small screens; @media (min-width)
+   rules add the desktop layout. Breakpoints: 640px, 900px. */
+
+:root {
+  --blue: #aec6e8;
+  --peach: #ffd6b3;
+  --mint: #bfe3c6;
+  --white: #ffffff;
+  --light: #f7f8fa;
+  --ink: #1f2937;
+  --muted: #5b6470;
+  --border: #e3e6eb;
+  --radius: 14px;
+  --max-width: 1100px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5rem; }
+p { margin: 0 0 1rem; }
+
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 1rem; }
+.section { padding: 3.5rem 0; }
+.section-light { background: var(--light); }
+.section-title { font-size: 1.75rem; text-align: center; }
+.section-sub { text-align: center; color: var(--muted); max-width: 640px; margin: 0 auto 2rem; }
+
+/* Skip link for keyboard users */
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--white); padding: 0.5rem 1rem; z-index: 100; }
+.skip-link:focus { left: 0.5rem; top: 0.5rem; }
+
+/* ---- Header / nav ---- */
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--white); border-bottom: 1px solid var(--border); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+.brand img { width: 40px; height: 40px; }
+.nav-toggle { background: var(--blue); border: 0; border-radius: 8px; padding: 0.5rem 0.75rem; font-size: 1.1rem; cursor: pointer; line-height: 1; }
+.nav-toggle:hover, .nav-toggle:focus-visible { background: var(--peach); }
+.nav-links { display: none; list-style: none; margin: 0; padding: 0 0 0.75rem; flex-direction: column; gap: 0.25rem; }
+.nav-links.open { display: flex; }
+/* Nav links are plain stacked links on mobile. On desktop (>=900px, see
+   the breakpoint below) .btn-nav turns them into pill buttons. */
+.nav-links a { display: block; padding: 0.5rem 0.25rem; text-decoration: none; font-weight: 600; }
+.nav-cta { display: none; }
+
+/* ---- Buttons — SHARED HOVER TRANSITION (one rule, every button) ----
+   Every button / link-button on the site uses class "btn" (or is listed
+   in the shared-transition group below) and gets the SAME transition:
+   background-color, color, border-color, box-shadow and transform all
+   animate over 0.2s. Hover = lift 1px + shadow + colour change.
+   RULE (AGENTS.md): do NOT add a one-off :hover style or a different
+   transition to any button — change this shared block instead. */
+.btn, .carousel-btn, .dot, .social-list a, .whatsapp-btn, .nav-toggle {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.btn { display: inline-block; padding: 0.75rem 1.4rem; border-radius: 999px; text-decoration: none; font-weight: 700; border: 2px solid transparent; cursor: pointer; font-size: 1rem; }
+.btn-primary { background: var(--ink); color: var(--white); }
+.btn-secondary { background: var(--peach); color: var(--ink); }
+.btn-mint { background: var(--mint); color: var(--ink); }
+.btn-small { padding: 0.45rem 1rem; font-size: 0.9rem; }
+/* Nav-button variant: plain text on mobile, pill button on desktop
+   (the pill styling lives in the @media (min-width: 900px) block). */
+.btn-nav { background: transparent; border-color: transparent; padding: 0.5rem 0.25rem; border-radius: 8px; }
+.btn-social { background: var(--peach); color: var(--ink); }
+/* Shared hover: lift + shadow + colour change (same for every .btn). */
+.btn:hover, .btn:focus-visible { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(31, 41, 55, 0.18); }
+.btn-primary:hover, .btn-primary:focus-visible { background: var(--blue); color: var(--ink); }
+.btn-secondary:hover, .btn-secondary:focus-visible { background: var(--mint); }
+.btn-mint:hover, .btn-mint:focus-visible { background: var(--peach); }
+.btn-social:hover, .btn-social:focus-visible { background: var(--mint); }
+.btn-nav:hover, .btn-nav:focus-visible { background: var(--blue); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+/* The hamburger keeps its small square shape even though it uses .btn
+   (for the shared transition) — this later rule wins on size only. */
+.nav-toggle { padding: 0.5rem 0.75rem; border-radius: 8px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* ---- Hero ---- */
+.hero { background: linear-gradient(180deg, var(--blue) 0%, #dbe7f7 100%); padding: 3.5rem 0 3rem; text-align: center; }
+.hero h1 { font-size: 2rem; }
+.hero p.lead { font-size: 1.1rem; color: var(--muted); max-width: 640px; margin: 0 auto 1.5rem; }
+.hero-actions { display: flex; flex-direction: column; gap: 0.75rem; align-items: center; margin-bottom: 2rem; }
+.hero-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; list-style: none; margin: 0; padding: 0; }
+.hero-stats li { background: var(--white); border-radius: var(--radius); padding: 0.75rem 1.1rem; min-width: 120px; }
+.hero-stats strong { display: block; font-size: 1.4rem; }
+.hero-stats span { color: var(--muted); font-size: 0.9rem; }
+
+/* ---- Cards (subjects / steps) ---- */
+.card-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+.card h3 { font-size: 1.15rem; }
+.card p { color: var(--muted); margin-bottom: 0; }
+.card .tag { display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px; margin-bottom: 0.6rem; }
+.tag-blue { background: var(--blue); }
+.tag-peach { background: var(--peach); }
+.tag-mint { background: var(--mint); }
+.step-number { display: inline-flex; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--mint); align-items: center; justify-content: center; font-weight: 700; margin-bottom: 0.6rem; }
+
+/* ---- Testimonials carousel ---- */
+.carousel { position: relative; overflow: hidden; border-radius: var(--radius); }
+.carousel-track { display: flex; transition: transform 0.4s ease; }
+.testimonial-card { flex: 0 0 100%; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+.testimonial-quote { font-size: 1.05rem; }
+.testimonial-name { font-weight: 700; margin-bottom: 0; }
+.testimonial-meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 0; }
+.carousel-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1rem; }
+/* The prev/next buttons reuse the shared .btn class (hover transition,
+   font weight, etc.) but must render as perfect circles, so every visual
+   property they need is set here explicitly (padding/display/size included). */
+.carousel-btn {
+  background: var(--blue);
+  border: 0;
+  border-radius: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.carousel-btn:hover, .carousel-btn:focus-visible { background: var(--peach); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(31, 41, 55, 0.18); }
+.dots { display: flex; gap: 0.4rem; }
+.dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 0; background: var(--border); cursor: pointer; padding: 0; }
+.dot.active { background: var(--ink); }
+.dot:hover, .dot:focus-visible { background: var(--blue); transform: scale(1.25); }
+
+/* ---- Contact form ---- */
+.contact-wrap { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+.contact-info ul { padding-left: 1.2rem; color: var(--muted); }
+form label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+form input, form select, form textarea { width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 10px; font: inherit; margin-bottom: 1rem; background: var(--white); }
+form input:focus, form select:focus, form textarea:focus { outline: 3px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+.form-status { font-weight: 600; min-height: 1.5em; }
+.form-status.success { color: #2e7d32; }
+.form-status.error { color: #b3261e; }
+
+/* ---- Social ---- */
+.social-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; list-style: none; margin: 0; padding: 0; }
+/* Social links use .btn.btn-social (shared transition above). */
+
+/* ---- Footer ---- */
+.site-footer { background: var(--ink); color: var(--white); padding: 2.5rem 0 1.5rem; }
+.footer-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+.site-footer a { color: var(--white); }
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li { margin-bottom: 0.4rem; }
+.footer-note { text-align: center; color: #cbd5e1; margin: 2rem 0 0; font-size: 0.9rem; }
+
+/* ---- WhatsApp floating button ---- */
+.whatsapp-btn { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--mint); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); text-decoration: none; }
+.whatsapp-btn svg { width: 1.9rem; height: 1.9rem; }
+.whatsapp-btn:hover, .whatsapp-btn:focus-visible { background: var(--peach); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); }
+
+
+/* ---- Grades & Subjects ---- */
+/* Grade/track cards double as tabs: the selected card is highlighted. */
+.grade-card.selected { border-color: var(--ink); box-shadow: 0 4px 12px rgba(31, 41, 55, 0.15); }
+.grade-subjects { margin-top: 2rem; }
+.grade-subjects h3 { text-align: center; font-size: 1.4rem; }
+.subject-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.subject-card h4 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+.subject-card h5 { font-size: 1rem; margin: 1rem 0 0.5rem; }
+.syllabus-list { margin: 0 0 0.5rem; padding-left: 1.2rem; color: var(--muted); }
+.paper-list { list-style: none; margin: 0; padding: 0; }
+.paper-item { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.5rem 0; border-top: 1px solid var(--border); }
+.paper-item > span { display: flex; flex-direction: column; }
+.paper-meta { color: var(--muted); font-size: 0.85rem; }
+.paper-soon { color: var(--muted); font-size: 0.85rem; font-style: italic; white-space: nowrap; }
+.muted-text { color: var(--muted); }
+
+/* ---- Admin panel ---- */
+.admin-page { min-height: 70vh; }
+.admin-narrow { max-width: 480px; }
+.admin-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.admin-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+.admin-list { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.admin-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.75rem 0; border-top: 1px solid var(--border); }
+
+/* ---- Breakpoints ---- */
+@media (min-width: 640px) {
+  .hero h1 { font-size: 2.6rem; }
+  .hero-actions { flex-direction: row; justify-content: center; }
+  .card-grid { grid-template-columns: 1fr 1fr; }
+  .subject-grid { grid-template-columns: 1fr 1fr; }
+  .contact-wrap { grid-template-columns: 1fr 1.4fr; }
+  .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+}
+
+@media (min-width: 900px) {
+  .nav-toggle { display: none; }
+  .nav-links { display: flex; flex-direction: row; gap: 0.5rem; padding: 0; align-items: center; }
+  /* Desktop: navbar links are pill buttons (shared .btn transition). */
+  .btn-nav { background: var(--blue); border: 2px solid transparent; padding: 0.5rem 1rem; border-radius: 999px; }
+  .btn-nav:hover, .btn-nav:focus-visible { background: var(--peach); }
+  .nav-cta { display: inline-block; }
+  .header-inner { flex-wrap: nowrap; }
+  .card-grid { grid-template-columns: repeat(4, 1fr); }
+  .steps-grid { grid-template-columns: repeat(3, 1fr); }
+  .hero { padding: 5rem 0 4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .carousel-track { transition: none; }
+  .btn, .carousel-btn, .dot, .social-list a, .whatsapp-btn, .nav-toggle { transition: none; }
+}
